@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> أمن الشبكات </title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&family=Tajawal:wght@400;700&display=swap');
+
+body{
+  font-family:'Cairo','Tajawal',Tahoma;
+  background:#f5f7fa;
+  margin:0;
+  padding:10px
+}
+
+.container{
+  max-width:900px;
+  margin:auto;
+  background:white;
+  padding:15px;
+  border-radius:12px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1)
+}
+
+h2{
+  text-align:center;
+  font-weight:700
+}
+
+.question{
+  margin-bottom:15px
+}
+
+label{
+  display:block;
+  padding:8px;
+  background:#f1f1f1;
+  margin:5px 0;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.3s
+}
+
+label:hover{
+  background:#e0f7e9
+}
+
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  background:#4CAF50;
+  color:white;
+  border-radius:8px;
+  font-size:16px;
+  font-family:'Cairo'
+}
+
+.result{
+  margin-top:20px;
+  font-weight:bold;
+  text-align:center;
+  font-size:18px
+}
+</style>
+
+</head>
+<body>
+<div class="container">
+<h2>مراجعة أمن الشبكات </h2>
+<form id="quiz"></form>
+<button onclick="calculate()">إظهار النتيجة</button>
+<div class="result" id="result"></div>
+</div>
+
+<script>
+const questions = [
+{q:"أمن الشبكات هو",o:["حماية البيانات وتقليل الخطر","تسريع الأداء فقط","زيادة عدد الأجهزة","مشاركة الملفات"],a:0},
+{q:"من أسباب حماية الشبكات",o:["زيادة السرعة","تهديد خصوصية المستخدمين","تقليل الأجهزة","إلغاء الإنترنت"],a:1},
+{q:"الهدف من أمن الشبكات هو تسريع الأداء فقط",o:["صح","خطأ"],a:1},
+{q:"التهديد هو",o:["هجوم فعلي","احتمال تحول الضعف إلى هجوم","جهاز","برنامج"],a:1},
+{q:"استغلال الثغرات من أساليب الهاكرز",o:["صح","خطأ"],a:0},
+{q:"الخطر = تهديد + نقطة ضعف",o:["صح","خطأ"],a:0},
+{q:"فقدان البيانات يؤدي إلى",o:["خسارة الإيرادات","زيادة الأرباح","تحسين الأداء","لا شيء"],a:0},
+{q:"الشبكات SOHO",o:["شبكات كبيرة","شبكات المنازل والمكاتب الصغيرة","عسكرية","حكومية"],a:1},
+{q:"مكون لاسلكي",o:["كابل","راوتر لاسلكي","خادم","شاشة"],a:1},
+{q:"VPN غير آمن",o:["صح","خطأ"],a:1},
+{q:"الأمن المادي يشمل الداخلي والخارجي",o:["صح","خطأ"],a:0},
+{q:"الأمن الخارجي يشمل",o:["برامج","أسوار وأجهزة إنذار","كلمات مرور","تطبيقات"],a:1},
+{q:"الحوسبة السحابية",o:["تخزين التطبيقات والبيانات","حذف البيانات","إيقاف الشبكة","تسريع فقط"],a:0},
+{q:"الموجهات (Routers) تُعتبر الهدف الرئيسي للهجمات غالبًا",o:["صح","خطأ"],a:0},
+{q:"يسمى الهاكر غير الأخلاقي",o:["White Hat","Black Hat","Gray Hat","Admin"],a:1},
+{q:"أي نوع من الهاكر يقوم بالاختراق دون إذن لكنه لا يسعى للربح أو التخريب",o:["Black Hat","Gray Hat","White Hat","Admin"],a:1},
+{q:" حصان طروادة قد يتيح للمهاجم التحكم عن بعد في الجهاز المصاب ",o:["صح","خطأ"],a:0},
+{q:"الاستطلاع يعني",o:["جمع معلومات","اختراق مباشر","حذف بيانات","إيقاف النظام"],a:0},
+{q:"وظيفة الجدار الناري",o:["تصفية حركة المرور","تخزين البيانات","تسريع الإنترنت","إنشاء حسابات"],a:0},
+{q:"بروتوكول SSH أكثر أمانًا من Telnet",o:["صح","خطأ"],a:0},
+{q:"الغرض من AAA",o:["التحكم في المصادقة والتخويل والمحاسبة","حذف البيانات","تسريع الشبكة","إيقاف المستخدمين"],a:0},
+{q:"بروتوكول 802.1X يستخدم لـــ ",o:["تأمين الوصول عبر المنافذ","تسريع الشبكة","حذف الملفات","إدارة السيرفر"],a:0},
+{q:"الدفاع متعدد الطبقات يعني",o:["استخدام عدة طبقات حماية","طبقة واحدة","بدون حماية","حذف البيانات"],a:0},
+{q:"IPS يستخدم من أجل",o:["منع الهجمات","مراقبة فقط","حذف البيانات","زيادة السرعة"],a:0},
+{q:"يجب نشر أنظمة IPS في",o:["جميع نقاط الدخول والخروج","مدخل واحد","لا مكان","داخل السيرفر فقط"],a:0},
+{q:"Syslog يستخدم لـ",o:["إدارة ورصد الشبكات","حذف الملفات","تسريع الشبكة","إنشاء مستخدمين"],a:0},
+{q:"المحاسبة في AAA تفيد في",o:["تسجيل الأنشطة","حذف الأنشطة","إيقاف النظام","تسريع"],a:0},
+{q:"الأمر adduser يستخدم لإنشاء مستخدم جديد",o:["إنشاء مستخدم جديد","حذف مستخدم","إيقاف مستخدم","تعديل كلمة المرور"],a:0},
+{q:"إعداد كلمات مرور قوية لا يساعد في منع الهجمات على الشبكات",o:["صح","خطأ"],a:1},
+{q:"تعطيل الخدمات غير الضرورية يهدف إلى",o:["تقليل المخاطر","زيادة المخاطر","لا شيء","تعطيل النظام"],a:0},
+{q:"تسجيل الأحداث يساعد في",o:["التحقيق بعد الحوادث","حذف البيانات","تسريع","لا شيء"],a:0},
+{q:"المصادقة تتم بعد عملية التخويل",o:["صح","خطأ"],a:1},
+{q:"AAA اختصار",o:["Authentication Authorization Accounting","كلمة واحدة","رقم","لا شيء"],a:0},
+{q:"المحاسبة تسجل",o:["وقت الدخول والخروج","الأسماء فقط","الأجهزة","لا شيء"],a:0},
+{q:"AAA يعتبر جزءاً من",o:["أمن الشبكات","البرمجة","الهاردوير","التصميم"],a:0},
+{q:"تأمين الطبقة الثانية (Layer 2) جزء من حماية الشبكة المحلية",o:["صح","خطأ"],a:0}
+];
+
+const form = document.getElementById("quiz");
+questions.forEach((item,i)=>{
+let div = document.createElement("div");
+div.className="question";
+let html = `<p>${i+1}. ${item.q}</p>`;
+item.o.forEach((opt,j)=>{
+html += `<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label>`;
+});
+div.innerHTML = html;
+form.appendChild(div);
+});
+
+function calculate(){
+let score=0;
+questions.forEach((item,i)=>{
+let selected = document.querySelector(`input[name=q${i}]:checked`);
+if(selected && parseInt(selected.value)===item.a){score++;}
+});
+document.getElementById("result").innerHTML = `درجتك: ${score} / ${questions.length}`;
+}
+</script>
+</body>
+</html>
